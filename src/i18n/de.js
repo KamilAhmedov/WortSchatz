@@ -628,4 +628,5 @@ export default {
   'login.password': 'Passwort',
   'login.note': 'Nur ein berechtigtes Konto hat Zugang. Registrierung ist geschlossen.',
   'ai.err.noKey': 'Kein {provider}-API-Schlüssel hinterlegt. Fügen Sie ihn in den Einstellungen hinzu.',
+  'app.title': 'WortSchatz — Deutsch-Vokabeltrainer',
 };

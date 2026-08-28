@@ -44,13 +44,12 @@ kullanıcının verisi veritabanı seviyesinde Row Level Security ile ayrılır.
 - [Kurulum](#-kurulum)
 - [Hesaplar ve kullanıcı yönetimi](#-hesaplar-ve-kullanıcı-yönetimi)
 - [Yapay zekâ — kendi anahtarınızla](#-yapay-zekâ--kendi-anahtarınızla)
-- [Yayına alma](#-yayına-alma)
+- [Projeyi GitHub'a yükleme](#-projeyi-githuba-yükleme)
+- [Diğer sunucular](#-diğer-sunucular)
 - [Ücretsiz plan limitleri](#-ücretsiz-plan-limitleri-ve-içinde-kalma-yolları)
 - [Güvenlik notları](#-güvenlik-notları)
-- [Bilinen davranış](#-bilinen-davranış)
 - [Çok dilli arayüz](#-çok-dilli-arayüz)
 - [Proje yapısı](#-proje-yapısı)
-- [Yol haritası](#-yol-haritası)
 - [Lisans](#-lisans)
 
 ---
@@ -342,7 +341,7 @@ Terminale, Node.js'e veya herhangi bir programa ihtiyacınız olmayacak. Her şe
 - Bunu GitHub'da okuyorsanız, sağ üstteki **Fork** düğmesine basıp onaylayın. Artık kendi
   kopyanız var.
 - (Kodu ZIP olarak indirdiyseniz, aşağıdaki
-  [Projeyi GitHub'a yükleme](#projeyi-githuba-yükleme) bölümüne bakın.)
+  [Projeyi GitHub'a yükleme](#-projeyi-githuba-yükleme) bölümüne bakın.)
 
 **A2. Vercel'e bağlayın**
 
@@ -643,34 +642,8 @@ yerine sağlayıcının kendi fiyat sayfasına bakın. Pratik tavsiyeler:
 
 ---
 
-## 🌍 Yayına alma
+## 📤 Projeyi GitHub'a yükleme
 
-Uygulama statik bir sitedir, dolayısıyla her statik sunucu işe yarar. En kolayı
-[Vercel](https://vercel.com).
-
-### Vercel
-
-1. Projeyi kendi GitHub deponuza yükleyin.
-2. Vercel'de **Add New… → Project** deyip o depoyu içe aktarın.
-3. Vercel, Vite'ı otomatik tanır (derleme `npm run build`, çıktı `dist`).
-4. Dağıtmadan önce **Environment Variables** bölümünü açın ve `.env` dosyanızdaki iki değeri
-   ekleyin: `VITE_SUPABASE_URL` ve `VITE_SUPABASE_ANON_KEY`.
-5. **Deploy**'a basın.
-
-> [!TIP]
-> Ortam değişkenleri **derleme anında** okunur. Sonradan birini değiştirirseniz etkili olması
-> için yeniden dağıtmanız gerekir.
-
-Vercel'in ücretsiz **Hobby** planı ticari olmayan projeler içindir ve ayda 100 GB veri transferi
-sunar — kişisel bir kelime uygulamasının kullanacağından kat kat fazlası.
-
-### Diğer sunucular
-
-Statik dosya sunabilen her yer olur: Netlify, Cloudflare Pages, GitHub Pages veya kendi
-nginx'iniz. `npm run build` ile derleyip `dist/` klasörünü sunun. Bilinmeyen yolların
-`index.html`'e düşmesini sağlayın.
-
-### Projeyi GitHub'a yükleme
 
 Kodu fork etmek yerine ZIP olarak indirdiyseniz, hiç terminal kullanmadan da yayınlayabilirsiniz:
 
@@ -693,6 +666,20 @@ Kodu fork etmek yerine ZIP olarak indirdiyseniz, hiç terminal kullanmadan da ya
 
 README'niz deponun ana sayfasında otomatik olarak görünür; etkinleştirmeniz gereken bir şey
 yoktur. GitHub, en üst klasördeki `README.md` dosyasını her zaman kendiliğinden gösterir.
+
+---
+
+## 🌍 Diğer sunucular
+
+Vercel zorunlu değil. Statik dosya sunabilen her yer olur — Netlify, Cloudflare Pages,
+GitHub Pages veya kendi nginx'iniz. Şununla derleyin:
+
+```
+npm run build
+```
+
+ve oluşan `dist/` klasörünü sunun. Tek şart: bilinmeyen yollar `index.html`'e düşmeli, yoksa
+sayfayı yenilediğinizde 404 alırsınız.
 
 ---
 
@@ -741,21 +728,6 @@ Pratikte bu limitleri aşmak çok zordur:
   emin olun. GitHub'ın web arayüzünden dosya yüklemek **`.gitignore`'u dikkate almaz** — yalnızca
   gerçekten kontrol ettiğiniz dosyaları yükleyin.
 
----
-
-## 🗓️ Bilinen davranış
-
-**Öğrenme günü cihazınızın saatine göre işler.** Bir kelimeyi tekrar ettiğinizde uygulama,
-kullandığınız cihazın tarihini kaydeder. Çoğu kullanıcı için istenen davranış budur: gününüz,
-nerede yaşıyorsanız oranın gece yarısında döner ve hiçbir ayar gerekmez.
-
-Bunun bedeli şudur: aynı hesabı farklı saat dilimlerindeki cihazlarda kullanırsanız veya bir
-saat dilimini geçerek seyahat ederseniz, bir çalışma komşu güne düşüp seriyi kısa süre
-etkileyebilir. Kelimeleriniz ve tekrar programınız etkilenmez, yalnızca günlük sayaç. Gün
-sınırını kullanıcı başına ayarlanabilir yapmak yol haritasında.
-
----
-
 ## 🌐 Çok dilli arayüz
 
 Arayüz **Türkçe, Azerbaycanca ve Almanca** olarak gelir; üst çubuktan istediğiniz an
@@ -802,18 +774,6 @@ src/
 supabase/migrations/   Şemanın tamamını kuran tek SQL dosyası
 scripts/dil-yoxla.cjs  Çeviri eksiği denetleyicisi
 ```
-
----
-
-## 🗺️ Yol haritası
-
-- [ ] Yönetim paneli: uygulama içinden kullanıcı yönetimi ve kayıt aç/kapa anahtarı
-      (gizli anahtarın tarayıcıya ulaşmaması için sunucu tarafı bileşen gerekir)
-- [ ] Gün sınırı için kullanıcı başına saat dilimi ayarı
-- [ ] Daha fazla arayüz dili
-- [ ] CSV / Anki içe aktarma
-
----
 
 ## 📄 Lisans
 

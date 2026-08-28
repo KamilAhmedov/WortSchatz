@@ -629,4 +629,5 @@ export default {
   'login.password': 'Şifrə',
   'login.note': 'Yalnız icazəli hesab girə bilər. Qeydiyyat bağlıdır.',
   'ai.err.noKey': '{provider} API açarı təyin edilməyib. Ayarlar səhifəsindən öz açarınızı əlavə edin.',
+  'app.title': 'WortSchatz — Almanca Söz Köməkçisi',
 };

@@ -44,13 +44,12 @@ Ihnen. Die Daten jedes Lernenden sind auf Datenbankebene durch Row Level Securit
 - [Erste Schritte](#-erste-schritte)
 - [Konten & Benutzerverwaltung](#-konten--benutzerverwaltung)
 - [KI — mit eigenem Schlüssel](#-ki--mit-eigenem-schlüssel)
-- [Veröffentlichen](#-veröffentlichen)
+- [Das Projekt zu GitHub hochladen](#-das-projekt-zu-github-hochladen)
+- [Andere Hosts](#-andere-hosts)
 - [Limits der kostenlosen Tarife](#-limits-der-kostenlosen-tarife)
 - [Sicherheitshinweise](#-sicherheitshinweise)
-- [Bekanntes Verhalten](#-bekanntes-verhalten)
 - [Mehrsprachige Oberfläche](#-mehrsprachige-oberfläche)
 - [Projektstruktur](#-projektstruktur)
-- [Roadmap](#-roadmap)
 - [Lizenz](#-lizenz)
 
 ---
@@ -351,7 +350,7 @@ Sie brauchen weder Terminal noch Node.js noch sonst ein Programm. Alles passiert
 - Wenn Sie das hier auf GitHub lesen, klicken Sie oben rechts auf **Fork** und bestätigen Sie.
   Jetzt haben Sie Ihre eigene Kopie.
 - (Haben Sie den Code stattdessen als ZIP heruntergeladen, siehe weiter unten
-  [Das Projekt zu GitHub hochladen](#das-projekt-zu-github-hochladen).)
+  [Das Projekt zu GitHub hochladen](#-das-projekt-zu-github-hochladen).)
 
 **A2. Mit Vercel verbinden**
 
@@ -662,34 +661,8 @@ Preisseite des Anbieters statt einer hier notierten Zahl. Praktische Hinweise:
 
 ---
 
-## 🌍 Veröffentlichen
+## 📤 Das Projekt zu GitHub hochladen
 
-Die App ist eine statische Seite, jeder statische Host funktioniert. Am einfachsten ist
-[Vercel](https://vercel.com).
-
-### Vercel
-
-1. Laden Sie das Projekt in Ihr eigenes GitHub-Repository.
-2. Klicken Sie bei Vercel auf **Add New… → Project** und importieren Sie das Repository.
-3. Vercel erkennt Vite automatisch (Build `npm run build`, Ausgabe `dist`).
-4. Öffnen Sie vor dem Deployment **Environment Variables** und tragen Sie dieselben zwei Werte
-   wie in Ihrer `.env` ein: `VITE_SUPABASE_URL` und `VITE_SUPABASE_ANON_KEY`.
-5. Auf **Deploy** klicken.
-
-> [!TIP]
-> Umgebungsvariablen werden **beim Build** gelesen. Ändern Sie später eine, ist ein erneutes
-> Deployment nötig.
-
-Vercels kostenloser **Hobby**-Tarif ist für nicht-kommerzielle Projekte gedacht und enthält
-100 GB Datentransfer pro Monat — weit mehr, als ein persönlicher Vokabeltrainer braucht.
-
-### Andere Hosts
-
-Jeder Anbieter für statische Dateien geht: Netlify, Cloudflare Pages, GitHub Pages oder ein
-eigener nginx. Mit `npm run build` bauen und den Ordner `dist/` ausliefern. Achten Sie darauf,
-dass unbekannte Pfade auf `index.html` zurückfallen.
-
-### Das Projekt zu GitHub hochladen
 
 Wenn Sie den Code als ZIP heruntergeladen statt geforkt haben, können Sie ihn trotzdem ganz ohne
 Terminal veröffentlichen:
@@ -714,6 +687,20 @@ Terminal veröffentlichen:
 
 Ihr README erscheint automatisch auf der Startseite des Repositories; Sie müssen nichts
 aktivieren. GitHub zeigt immer die Datei `README.md` aus dem obersten Ordner an.
+
+---
+
+## 🌍 Andere Hosts
+
+Vercel ist nicht zwingend. Jeder Host für statische Dateien funktioniert — Netlify,
+Cloudflare Pages, GitHub Pages oder ein eigener nginx. Bauen mit:
+
+```
+npm run build
+```
+
+und den entstandenen Ordner `dist/` ausliefern. Eine Bedingung: Unbekannte Pfade müssen auf
+`index.html` zurückfallen, sonst zeigt ein Neuladen einen 404.
 
 ---
 
@@ -764,21 +751,6 @@ In der Praxis sind diese Grenzen schwer zu erreichen:
   committet wurde. Der Datei-Upload über die GitHub-Weboberfläche **ignoriert `.gitignore`** —
   laden Sie nur Dateien hoch, die Sie tatsächlich geprüft haben.
 
----
-
-## 🗓️ Bekanntes Verhalten
-
-**Der Lerntag richtet sich nach der Uhr Ihres Geräts.** Beim Wiederholen speichert die App das
-Datum des benutzten Geräts. Das ist für die meisten das gewünschte Verhalten: Ihr Tag wechselt
-um Ihre lokale Mitternacht, wo immer Sie leben, ganz ohne Konfiguration.
-
-Der Preis dafür: Nutzen Sie dasselbe Konto auf Geräten in verschiedenen Zeitzonen oder reisen
-Sie über eine Zeitzonengrenze, kann eine Sitzung auf den Nachbartag fallen und kurzzeitig die
-Serie beeinflussen. Ihre Wörter und der Wiederholungsplan bleiben unberührt — nur der
-Tageszähler. Eine Zeitzoneneinstellung pro Nutzer steht auf der Roadmap.
-
----
-
 ## 🌐 Mehrsprachige Oberfläche
 
 Die Oberfläche gibt es auf **Türkisch, Aserbaidschanisch und Deutsch**, jederzeit über die
@@ -827,18 +799,6 @@ src/
 supabase/migrations/   Eine SQL-Datei, die das ganze Schema aufbaut
 scripts/dil-yoxla.cjs  Prüfung auf Übersetzungslücken
 ```
-
----
-
-## 🗺️ Roadmap
-
-- [ ] Admin-Bereich: Benutzerverwaltung und ein Schalter für die Registrierung direkt in der App
-      (braucht eine Serverkomponente, damit der geheime Schlüssel nie in den Browser gelangt)
-- [ ] Zeitzoneneinstellung pro Nutzer für die Tagesgrenze
-- [ ] Weitere Oberflächensprachen
-- [ ] Import aus CSV / Anki
-
----
 
 ## 📄 Lizenz
 

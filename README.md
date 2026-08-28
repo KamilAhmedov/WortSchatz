@@ -44,13 +44,12 @@ is isolated at the database level by Row Level Security.
 - [Getting started](#-getting-started)
 - [Accounts & user management](#-accounts--user-management)
 - [AI features — bring your own key](#-ai-features--bring-your-own-key)
-- [Deploying](#-deploying)
+- [Uploading the project to GitHub](#-uploading-the-project-to-github)
+- [Other hosts](#-other-hosts)
 - [Free tier limits](#-free-tier-limits-and-how-to-stay-inside-them)
 - [Security notes](#-security-notes)
-- [Known behaviour](#-known-behaviour)
 - [Multi-language interface](#-multi-language-interface)
 - [Project structure](#-project-structure)
-- [Roadmap](#-roadmap)
 - [License](#-license)
 
 ---
@@ -347,7 +346,7 @@ You will not need a terminal, Node.js, or any program. Everything happens in the
 - If you are reading this on GitHub, click the **Fork** button at the top right and confirm.
   You now have your own copy.
 - (If you downloaded the code as a ZIP instead, see
-  [Uploading the project to GitHub](#uploading-the-project-to-github) further below.)
+  [Uploading the project to GitHub](#-uploading-the-project-to-github) further below.)
 
 **A2. Connect it to Vercel**
 
@@ -647,33 +646,8 @@ rather than trusting a number written here. Practical advice:
 
 ---
 
-## 🌍 Deploying
+## 📤 Uploading the project to GitHub
 
-The app is a static site, so any static host works. [Vercel](https://vercel.com) is the easiest.
-
-### Vercel
-
-1. Push this project to your own GitHub repository.
-2. On Vercel, click **Add New… → Project** and import that repository.
-3. Vercel detects Vite automatically (build `npm run build`, output `dist`).
-4. Before deploying, open **Environment Variables** and add the same two values from your
-   `.env`: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-5. Click **Deploy**.
-
-> [!TIP]
-> Environment variables are read **at build time**. If you change one later, redeploy for it to
-> take effect.
-
-Vercel's free **Hobby** plan is intended for non-commercial projects and includes 100 GB of data
-transfer per month — far more than a personal vocabulary app will use.
-
-### Other hosts
-
-Any host that can serve a folder of static files works: Netlify, Cloudflare Pages, GitHub Pages,
-or your own nginx. Build with `npm run build` and serve the `dist/` folder. Make sure unknown
-paths fall back to `index.html`.
-
-### Uploading the project to GitHub
 
 If you downloaded the code as a ZIP instead of forking it, you can still publish it without ever
 using a terminal:
@@ -697,6 +671,20 @@ using a terminal:
 
 Your README appears automatically on the repository's front page; there is nothing to enable.
 GitHub always renders the file named `README.md` from the top folder.
+
+---
+
+## 🌍 Other hosts
+
+Vercel is not required. Any host that serves static files works — Netlify, Cloudflare Pages,
+GitHub Pages, or your own nginx. Build with:
+
+```
+npm run build
+```
+
+and serve the resulting `dist/` folder. One requirement: unknown paths must fall back to
+`index.html`, otherwise reloading a page shows a 404.
 
 ---
 
@@ -746,21 +734,6 @@ In practice this is very hard to exceed:
   Uploading files through GitHub's web interface **ignores `.gitignore`** — only upload files
   you have actually checked.
 
----
-
-## 🗓️ Known behaviour
-
-**The learning day follows your device's clock.** When you review a word, the app records the
-date from the device you are using. That is what most people want: your day rolls over at your
-own local midnight, wherever you live, with no configuration.
-
-The trade-off: if you use the same account on devices in different time zones, or you travel
-across one, a session can land on the neighbouring day and briefly affect your streak. Your
-words and schedule are unaffected — only the daily counter. Making the day boundary a per-user
-setting is on the roadmap.
-
----
-
 ## 🌐 Multi-language interface
 
 The interface ships in **Turkish, Azerbaijani and German**, switchable from the navigation bar
@@ -808,18 +781,6 @@ src/
 supabase/migrations/   One SQL file that builds the whole schema
 scripts/dil-yoxla.cjs  Translation completeness checker
 ```
-
----
-
-## 🗺️ Roadmap
-
-- [ ] Admin panel: user management and a registration on/off switch from inside the app
-      (requires a server-side component so the secret key never reaches the browser)
-- [ ] Per-user time zone setting for the day boundary
-- [ ] More interface languages
-- [ ] Import from CSV / Anki
-
----
 
 ## 📄 License
 

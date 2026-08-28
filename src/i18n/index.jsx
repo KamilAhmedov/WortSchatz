@@ -42,6 +42,9 @@ export function DilProvider({ children }) {
   useEffect(() => {
     try { localStorage.setItem(YADDAS_ACARI, dil); } catch { /* onemli deyil */ }
     document.documentElement.lang = dil;
+    // Brauzer tabinin basligi da secilen dile uyğunlasir
+    const basliq = (SOZLUKLER[dil] || SOZLUKLER[EHTIYAT_DIL])['app.title'];
+    if (basliq) document.title = basliq;
   }, [dil]);
 
   const deyer = useMemo(() => {

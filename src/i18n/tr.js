@@ -628,4 +628,5 @@ export default {
   'login.password': 'Şifre',
   'login.note': 'Sadece yetkili hesap erişebilir. Kayıt kapalıdır.',
   'ai.err.noKey': '{provider} API anahtarı tanımlı değil. Ayarlar sayfasından kendi anahtarını ekle.',
+  'app.title': 'WortSchatz — Almanca Kelime Asistanı',
 };

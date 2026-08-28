@@ -34,10 +34,12 @@ function kodAcarlari(qovluq, yigin = new Set()) {
   for (const ad of fs.readdirSync(qovluq)) {
     const tam = path.join(qovluq, ad);
     if (fs.statSync(tam).isDirectory()) {
-      if (ad !== 'i18n') kodAcarlari(tam, yigin);
+      kodAcarlari(tam, yigin);
       continue;
     }
     if (!/\.jsx?$/.test(ad)) continue;
+    // Sözlüklərin özü atlanır (az.js, tr.js…), amma i18n/index.jsx koddur
+    if (/i18n$/.test(qovluq) && /^[a-z]{2}\.js$/.test(ad)) continue;
 
     const s = fs.readFileSync(tam, 'utf8');
     let m;

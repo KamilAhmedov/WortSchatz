@@ -43,13 +43,12 @@ məlumatı baza səviyyəsində Row Level Security ilə ayrılır.
 - [Quraşdırma](#-quraşdırma)
 - [Hesablar və istifadəçi idarəsi](#-hesablar-və-istifadəçi-idarəsi)
 - [Yapay zəka — öz açarınızla](#-yapay-zəka--öz-açarınızla)
-- [Yayına çıxarma](#-yayına-çıxarma)
+- [Layihəni GitHub-a yükləmək](#-layihəni-github-a-yükləmək)
+- [Digər serverlər](#-digər-serverlər)
 - [Pulsuz plan limitləri](#-pulsuz-plan-limitləri-və-onların-içində-qalmaq)
 - [Təhlükəsizlik qeydləri](#-təhlükəsizlik-qeydləri)
-- [Bilinən davranış](#-bilinən-davranış)
 - [Çoxdilli interfeys](#-çoxdilli-interfeys)
 - [Layihə quruluşu](#-layihə-quruluşu)
-- [Yol xəritəsi](#-yol-xəritəsi)
 - [Lisenziya](#-lisenziya)
 
 ---
@@ -340,7 +339,7 @@ Terminala, Node.js-ə və ya hər hansı proqrama ehtiyacınız olmayacaq. Hər 
 - Bunu GitHub-da oxuyursunuzsa, sağ yuxarıdakı **Fork** düyməsinə basıb təsdiqləyin. Artıq öz
   nüsxəniz var.
 - (Kodu ZIP kimi endirmisinizsə, aşağıdakı
-  [Layihəni GitHub-a yükləmək](#layihəni-github-a-yükləmək) bölməsinə baxın.)
+  [Layihəni GitHub-a yükləmək](#-layihəni-github-a-yükləmək) bölməsinə baxın.)
 
 **A2. Vercel-ə qoşun**
 
@@ -636,34 +635,8 @@ provayderin öz qiymət səhifəsinə baxın. Praktik məsləhətlər:
 
 ---
 
-## 🌍 Yayına çıxarma
+## 📤 Layihəni GitHub-a yükləmək
 
-Tətbiq statik saytdır, ona görə istənilən statik server işə yarayır. Ən asanı
-[Vercel](https://vercel.com).
-
-### Vercel
-
-1. Layihəni öz GitHub deponuza yükləyin.
-2. Vercel-də **Add New… → Project** deyib həmin deponu idxal edin.
-3. Vercel Vite-ı avtomatik tanıyır (quruluş `npm run build`, çıxış `dist`).
-4. Yaymadan əvvəl **Environment Variables** bölməsini açın və `.env` faylınızdakı iki dəyəri
-   əlavə edin: `VITE_SUPABASE_URL` və `VITE_SUPABASE_ANON_KEY`.
-5. **Deploy**-a basın.
-
-> [!TIP]
-> Mühit dəyişənləri **quruluş anında** oxunur. Sonradan birini dəyişsəniz, təsir etməsi üçün
-> yenidən yaymaq lazımdır.
-
-Vercel-in pulsuz **Hobby** planı qeyri-kommersiya layihələr üçündür və ayda 100 GB data transferi
-verir — şəxsi söz tətbiqinin işlədəcəyindən qat-qat çox.
-
-### Digər serverlər
-
-Statik fayl verə bilən hər yer olar: Netlify, Cloudflare Pages, GitHub Pages və ya öz nginx-iniz.
-`npm run build` ilə qurub `dist/` qovluğunu verin. Naməlum yolların `index.html`-ə düşməsini
-təmin edin.
-
-### Layihəni GitHub-a yükləmək
 
 Kodu fork etmək əvəzinə ZIP kimi endirmisinizsə, heç terminal işlətmədən də yayımlaya bilərsiniz:
 
@@ -686,6 +659,20 @@ Kodu fork etmək əvəzinə ZIP kimi endirmisinizsə, heç terminal işlətməd�
 
 README-niz deponun ana səhifəsində avtomatik görünür; aktivləşdirmək lazım deyil. GitHub ən üst
 qovluqdakı `README.md` faylını həmişə özü göstərir.
+
+---
+
+## 🌍 Digər serverlər
+
+Vercel məcburi deyil. Statik fayl verə bilən istənilən yer olar — Netlify, Cloudflare Pages,
+GitHub Pages və ya öz nginx-iniz. Bununla qurun:
+
+```
+npm run build
+```
+
+və yaranan `dist/` qovluğunu verin. Tək şərt: naməlum yollar `index.html`-ə düşməlidir, yoxsa
+səhifəni yeniləyəndə 404 alırsınız.
 
 ---
 
@@ -734,21 +721,6 @@ Praktikada bu limitləri aşmaq çox çətindir:
   GitHub-ın veb interfeysindən fayl yükləmək **`.gitignore`-u nəzərə almır** — yalnız həqiqətən
   yoxladığınız faylları yükləyin.
 
----
-
-## 🗓️ Bilinən davranış
-
-**Öyrənmə günü cihazınızın saatına görə işləyir.** Sözü təkrar edəndə tətbiq işlətdiyiniz cihazın
-tarixini yazır. Əksər istifadəçi üçün istənilən davranış budur: gününüz yaşadığınız yerin gecə
-yarısında dəyişir və heç bir ayar tələb olunmur.
-
-Bunun əvəzi: eyni hesabı fərqli saat qurşaqlarındakı cihazlarda işlətsəniz və ya saat qurşağı
-keçərək səyahət etsəniz, bir məşq qonşu günə düşüb seriyaya qısa müddət təsir edə bilər.
-Sözləriniz və təkrar cədvəliniz təsirlənmir, yalnız günlük sayğac. Gün sərhədini istifadəçi
-başına ayarlana bilən etmək yol xəritəsindədir.
-
----
-
 ## 🌐 Çoxdilli interfeys
 
 İnterfeys **Türkçe, Azərbaycanca və Almanca** gəlir; üst zolaqdan istənilən an dəyişilir və
@@ -795,18 +767,6 @@ src/
 supabase/migrations/   Sxemin hamısını quran tək SQL faylı
 scripts/dil-yoxla.cjs  Tərcümə tamlığı yoxlayıcısı
 ```
-
----
-
-## 🗺️ Yol xəritəsi
-
-- [ ] İdarə paneli: tətbiq daxilindən istifadəçi idarəsi və qeydiyyat aç/bağla açarı
-      (gizli açarın brauzerə çatmaması üçün server tərəfi komponent lazımdır)
-- [ ] Gün sərhədi üçün istifadəçi başına saat qurşağı ayarı
-- [ ] Daha çox interfeys dili
-- [ ] CSV / Anki idxalı
-
----
 
 ## 📄 Lisenziya
 
