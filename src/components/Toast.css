@@ -1,0 +1,245 @@
+/**
+ * Bildirisler ve tesdiq penceresi.
+ * Sag alt kunede yigilir; mobilde asagida tam enə yayilir.
+ */
+
+.toast-stack {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 980;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: min(380px, calc(100vw - 36px));
+    pointer-events: none;
+}
+
+.toast {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow-3);
+    overflow: hidden;
+    pointer-events: auto;
+    animation: toast-in 320ms cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateX(26px) scale(0.96); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* Baglananda geriye suzulur */
+.toast.is-leaving {
+    animation: toast-out 260ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes toast-out {
+    to { opacity: 0; transform: translateX(26px) scale(0.96); }
+}
+
+/* Solda nazik reng zolagi - novu bir baxisda bildirir */
+.toast::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--toast-reng, var(--info));
+}
+
+.toast-icon-wrap {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--toast-fon, var(--info-soft));
+    color: var(--toast-reng, var(--info));
+    flex-shrink: 0;
+}
+
+.toast-message {
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--text);
+    word-break: break-word;
+}
+
+.toast-close {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-3);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.toast-close:hover { background: var(--hover-layer); color: var(--text); }
+
+/* Qalan vaxti gosteren zolaq */
+.toast-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    background: var(--toast-reng, var(--info));
+    opacity: 0.55;
+    transform-origin: left center;
+    animation-name: toast-drain;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+@keyframes toast-drain {
+    from { transform: scaleX(1); }
+    to   { transform: scaleX(0); }
+}
+
+/* Ustune gelende sayğac da, zolaq da dayanir */
+.toast:hover .toast-bar,
+.toast:focus-within .toast-bar { animation-play-state: paused; }
+
+/* ---------- Novler ---------- */
+.toast-success { --toast-reng: var(--success); --toast-fon: var(--success-soft); }
+.toast-error   { --toast-reng: var(--danger);  --toast-fon: var(--danger-soft); }
+.toast-warning { --toast-reng: var(--warning); --toast-fon: var(--warning-soft); }
+.toast-info    { --toast-reng: var(--info);    --toast-fon: var(--info-soft); }
+
+/* ============================================================
+   TESDIQ PENCERESI
+   ============================================================ */
+.confirm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 990;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: var(--scrim);
+    animation: confirm-fade 180ms ease;
+}
+
+@keyframes confirm-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.confirm-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 1.3rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow-4);
+    text-align: center;
+    animation: confirm-in 300ms cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+
+@keyframes confirm-in {
+    from { opacity: 0; transform: translateY(14px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.confirm-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 0.75rem;
+    border-radius: 12px;
+    background: var(--info-soft);
+    color: var(--info);
+}
+
+.confirm-icon.is-danger { background: var(--danger-soft); color: var(--danger); }
+
+.confirm-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.confirm-message {
+    margin: 0 0 1.15rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text-2);
+    word-break: break-word;
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.confirm-btn {
+    flex: 1;
+    padding: 0.62rem 0.9rem;
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease,
+                border-color 150ms ease, transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.confirm-btn:hover { transform: translateY(-2px); }
+.confirm-btn:active { transform: scale(0.97); }
+
+.confirm-btn.cancel:hover { background: var(--surface-3); color: var(--text); }
+
+.confirm-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+}
+
+.confirm-btn.primary:hover { background: var(--accent-hover); }
+
+.confirm-btn.danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: var(--accent-text);
+}
+
+.confirm-btn.danger:hover { filter: brightness(1.08); }
+
+/* ---------- Mobil ---------- */
+@media (max-width: 600px) {
+    .toast-stack {
+        right: 10px;
+        left: 10px;
+        bottom: calc(76px + env(safe-area-inset-bottom));   /* alt cubugun ustunde */
+        max-width: none;
+    }
+
+    .toast { padding: 0.65rem 0.7rem; }
+    .toast-message { font-size: 0.84rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast, .toast.is-leaving, .confirm-box, .confirm-overlay { animation: none; }
+    .toast-bar { animation: none; opacity: 0.3; }
+    .confirm-btn:hover { transform: none; }
+}

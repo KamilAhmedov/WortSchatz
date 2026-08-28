@@ -1,0 +1,118 @@
+/**
+ * Yukleme skeletleri - yumsaq isiq dalgasi (shimmer).
+ */
+
+.sk-page {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    animation: sk-fade 220ms ease;
+}
+
+.sk-narrow { max-width: 620px; margin: 0 auto; }
+
+@keyframes sk-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* Tek parca */
+.sk {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-2);
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.sk::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--hover-layer) 45%,
+        var(--press-layer) 55%,
+        transparent 100%
+    );
+    animation: sk-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes sk-shimmer {
+    to { transform: translateX(100%); }
+}
+
+/* Duzum yardimcilari */
+.sk-row { display: flex; align-items: center; gap: 0.5rem; }
+.sk-row > .sk:only-child,
+.sk-row > .sk:first-child:not(:only-child) { flex: 1; }
+.sk-between { justify-content: space-between; align-items: flex-start; }
+
+.sk-grid { display: grid; gap: 0.75rem; }
+.sk-grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.sk-grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.sk-grid-4 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+
+/* Kartlar - siralanmis sekilde gorunur */
+.sk-card {
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    animation: sk-in 320ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes sk-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.sk-sum { display: flex; flex-direction: column; }
+
+.sk-chart { display: flex; flex-direction: column; gap: 0.9rem; }
+
+.sk-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 130px;
+}
+
+.sk-bar { flex: 1; border-radius: 5px 5px 0 0; }
+
+.sk-block { height: 190px; }
+
+.sk-review { height: 320px; border-radius: 18px; }
+
+.sk-mode { display: flex; flex-direction: column; min-height: 132px; }
+
+/* Cedvel setirleri */
+.sk-table { padding: 0; overflow: hidden; }
+
+.sk-tr {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--line);
+    animation: sk-in 300ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+.sk-tr:last-child { border-bottom: none; }
+
+@media (max-width: 900px) {
+    .sk-grid-2, .sk-grid-3 { grid-template-columns: 1fr; }
+    .sk-grid-4 { grid-template-columns: 1fr 1fr; }
+    .sk-review { height: 300px; }
+    .sk-tr > .sk:nth-child(n+4) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk::after { animation: none; }
+    .sk-card, .sk-tr, .sk-page { animation: none; }
+}

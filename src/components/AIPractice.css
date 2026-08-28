@@ -1,0 +1,424 @@
+.ai-practice-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.ai-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.question-counter {
+    font-size: 1rem;
+    color: var(--text-2);
+    background: var(--press-layer);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+}
+
+.level-badge {
+    background: var(--info-soft);
+    color: var(--info);
+    border: 1px solid var(--info-soft);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.ai-game-card {
+    background: var(--glass);
+    border: 1px solid var(--press-layer);
+    border-radius: 16px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.focus-words {
+    font-size: 0.9rem;
+    color: var(--text-3);
+    background: var(--glass);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--violet);
+}
+
+.sentence-display {
+    text-align: center;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sentence-display h2 {
+    font-size: 1.5rem;
+    color: var(--text);
+    margin: 0;
+}
+
+.hoverable-sentence {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.hover-word {
+    cursor: help;
+    border-bottom: 1px dashed var(--line-3);
+    padding-bottom: 2px;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.hover-word:hover {
+    color: var(--info);
+    border-bottom-color: var(--info);
+}
+
+.hints-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn-hint {
+    background: var(--warning-soft);
+    border: 1px solid var(--warning-soft);
+    color: var(--warning);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-hint:hover:not(:disabled) {
+    background: var(--warning-soft);
+}
+
+.btn-hint:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.hints-list {
+    background: rgba(43, 36, 32, 0.07);
+    border-radius: 8px;
+    padding: 1rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hint-item {
+    font-size: 0.95rem;
+    color: var(--text-2);
+    font-style: italic;
+}
+
+.input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.german-input {
+    width: 100%;
+    background: var(--glass);
+    border: 1px solid var(--line-2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 100px;
+    transition: all 0.2s;
+}
+
+.german-input:focus {
+    outline: none;
+    border-color: var(--info);
+    box-shadow: 0 0 0 2px var(--info-soft);
+}
+
+.btn-evaluate, .btn-next {
+    padding: 1rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-evaluate {
+    background: var(--info);
+    color: var(--text);
+}
+
+.btn-evaluate:hover:not(:disabled) {
+    background: var(--info);
+    transform: translateY(-2px);
+}
+
+.btn-evaluate:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-next {
+    background: var(--success);
+    color: var(--text);
+}
+
+.btn-next:hover {
+    background: var(--success);
+    transform: translateY(-2px);
+}
+
+.feedback-box {
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-top: 1rem;
+}
+
+.feedback-correct {
+    background: var(--success-soft);
+    border: 1px solid var(--success-soft);
+}
+
+.feedback-partial {
+    background: var(--warning-soft);
+    border: 1px solid var(--warning-soft);
+}
+
+.feedback-wrong {
+    background: var(--danger-soft);
+    border: 1px solid var(--danger-soft);
+}
+
+.feedback-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 0.75rem;
+}
+
+.feedback-correct .feedback-header { color: var(--success); }
+.feedback-partial .feedback-header { color: var(--warning); }
+.feedback-wrong .feedback-header { color: var(--danger); }
+
+.feedback-message {
+    margin: 0 0 1rem 0;
+    color: var(--text-2);
+    line-height: 1.5;
+}
+
+.correct-version {
+    background: var(--scrim);
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    color: var(--success);
+}
+
+.error-card, .loading-card {
+    background: var(--glass);
+    border: 1px solid var(--press-layer);
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.loading-card .spinner {
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.btn-primary {
+    background: var(--violet);
+    color: var(--text);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+/* Xeta kartinda iki duyme yan-yana */
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+.error-actions .btn-primary { margin-top: 0; }
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--line-2);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-secondary:hover { background: var(--surface-3); color: var(--text); }
+
+/* Arxa fonda qalan parcalar yuklenerken */
+.ai-loading-more {
+    font-style: normal;
+    opacity: 0.7;
+}
+
+/* ============================================================
+   SOZBESÖZ MUQAYISE
+   Modele sorgu getmeden, hansi sozun eskik/artiq/fərqli oldugunu
+   derhal gosterir.
+   ============================================================ */
+.ai-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.ai-actions > button { flex: 1; min-width: 150px; }
+
+.btn-selfcheck { white-space: nowrap; }
+
+.diff-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+    padding: 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-2);
+    animation: diff-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes diff-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.diff-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.8rem;
+    font-weight: 650;
+    color: var(--text-2);
+}
+
+.diff-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.diff-w {
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 550;
+}
+
+/* Duzgun */
+.diff-w.is-ok { background: var(--success-soft); color: var(--success); }
+/* Eyni soz, amma boyuk herf / durgu ferqi */
+.diff-w.is-yaxin { background: var(--warning-soft); color: var(--warning); }
+/* Cavabda catmayan soz */
+.diff-w.is-eskik {
+    background: var(--info-soft);
+    color: var(--info);
+    border: 1px dashed var(--info-line);
+}
+/* Artiq yazilmis soz */
+.diff-w.is-artiq {
+    background: var(--danger-soft);
+    color: var(--danger);
+    text-decoration: line-through;
+}
+
+.diff-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 0.68rem;
+}
+
+.diff-legend .diff-w { font-size: 0.68rem; padding: 1px 6px; }
+
+.diff-answer {
+    margin: 0;
+    padding: 0.55rem 0.7rem;
+    border-left: 2px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    background: var(--surface);
+    font-size: 0.92rem;
+    color: var(--text);
+}
+
+/* Avtomatik ipucu adi ipucudan ferqlensin */
+.hint-item.is-auto {
+    border-left: 2px solid var(--info);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .diff-box { animation: none; }
+}
+
+@media (max-width: 600px) {
+    .ai-actions > button { min-width: 0; flex-basis: 100%; }
+}

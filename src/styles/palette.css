@@ -1,0 +1,107 @@
+/**
+ * WortSchatz - qaranliq tema
+ *
+ * Prinsipler:
+ *  - Saf qara deyil: bir qeder soyuq, netral tund seth (#0f1114) gozu yormur.
+ *  - Sethler pilleli qalxir (bg -> surface -> surface-2), serhedlerle deyil
+ *    parlaqliq ferqi ile ayrilir.
+ *  - Vurgu: isti kəhrəba (amber). Tund fonda yumsaq gorunur, neon deyil.
+ *  - Butun metn/fon cutleri WCAG AA-ya gore yoxlanilib (normal metn >= 4.5:1).
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ---------- Sethler ---------- */
+  --bg: #0f1114;             /* sehifenin fonu */
+  --bg-deep: #0a0c0e;        /* daha derin sahe (girinti, zolaq) */
+  --surface: #171a1f;        /* kart / panel */
+  --surface-2: #1e2228;      /* ikinci derece panel */
+  --surface-3: #262b33;      /* hover / ucuncu derece */
+  --surface-raised: #1e2228; /* modal, acilan panel */
+
+  /* ---------- Metnler ---------- */
+  --text: #e9ecf1;           /* esas metn      | fonda ~15.2:1 */
+  --text-2: #b9c0cb;         /* ikinci derece  | ~9.6:1 */
+  --text-3: #8b93a1;         /* solgun metn    | ~5.6:1 */
+  --text-on-dark: #e9ecf1;
+
+  /* ---------- Serhedler ---------- */
+  --line: #252a32;           /* incə ayirici */
+  --line-2: #333944;         /* gorunen serhed */
+  --line-3: #48505d;         /* vurgulu serhed */
+
+  /* ---------- Esas vurgu: kəhrəba ---------- */
+  --accent: #d99552;         /* fonda ~8.1:1 */
+  --accent-hover: #e6a566;
+  --accent-ink: #e0a061;     /* metn kimi islenende */
+  --accent-text: #14161a;    /* kəhrəba fonun uzerindeki metn | ~8.9:1 */
+  --accent-soft: rgba(217, 149, 82, 0.14);
+  --accent-ring: rgba(217, 149, 82, 0.32);
+
+  /* ---------- Veziyyet rengleri ---------- */
+  --success: #56b389;        /* ~8.0:1 */
+  --success-soft: rgba(86, 179, 137, 0.14);
+  --success-line: rgba(86, 179, 137, 0.34);
+
+  --danger: #e8776e;         /* ~7.4:1 */
+  --danger-soft: rgba(232, 119, 110, 0.14);
+  --danger-line: rgba(232, 119, 110, 0.34);
+
+  --warning: #dfae52;        /* ~9.4:1 */
+  --warning-soft: rgba(223, 174, 82, 0.14);
+  --warning-line: rgba(223, 174, 82, 0.34);
+
+  --info: #74a8e0;           /* ~8.4:1 */
+  --info-soft: rgba(116, 168, 224, 0.14);
+  --info-line: rgba(116, 168, 224, 0.34);
+
+  /* Kohne mor vurgular kəhrəba ile evez olunur */
+  --violet: #d99552;
+  --violet-soft: rgba(217, 149, 82, 0.14);
+
+  /* ---------- Artikel rengleri ---------- */
+  --color-der: #74a8e0;      /* mavi */
+  --color-die: #e8776e;      /* qirmizi */
+  --color-das: #56b389;      /* yasil */
+  --color-none: #d99552;     /* kəhrəba */
+
+  /* ---------- Kolgeler (tund fonda daha derin) ---------- */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 10px 26px rgba(0, 0, 0, 0.5);
+  --shadow-4: 0 20px 48px rgba(0, 0, 0, 0.62);
+
+  /* ---------- Ust qatlar ---------- */
+  --hover-layer: rgba(255, 255, 255, 0.05);
+  --press-layer: rgba(255, 255, 255, 0.09);
+  --scrim: rgba(0, 0, 0, 0.66);
+  --glass: rgba(23, 26, 31, 0.88);
+
+  /* ---------- Kohne adlar (geriye uyumluluq) ---------- */
+  --bg-color: var(--bg);
+  --surface-color: var(--surface);
+  --text-color: var(--text);
+  --text-secondary: var(--text-3);
+}
+
+::selection {
+  background: rgba(217, 149, 82, 0.3);
+  color: var(--text);
+}
+
+/* Sursme zolaqlari */
+* { scrollbar-color: var(--line-3) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+*::-webkit-scrollbar-thumb:hover { background: var(--line-3); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

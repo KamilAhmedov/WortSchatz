@@ -1,0 +1,794 @@
+/**
+ * Kelime siyahisi.
+ * Masaustunde cedvel, mobilde kart siyahisi - iki ayri quruluş.
+ */
+
+.wl { display: flex; flex-direction: column; gap: 0.9rem; }
+
+/* ============================================================
+   BASLIQ
+   ============================================================ */
+.wl-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.wl-title {
+    margin: 0 0 3px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+
+.wl-sub {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-3);
+}
+
+.wl-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--line-3); }
+
+.wl-art-count { font-weight: 650; }
+.wl-art-count.der { color: var(--color-der); }
+.wl-art-count.die { color: var(--color-die); }
+.wl-art-count.das { color: var(--color-das); }
+
+.wl-head-actions { display: flex; gap: 0.5rem; }
+
+/* ============================================================
+   DUGMELER
+   ============================================================ */
+.wl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--line-2);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text-2);
+    font-family: inherit;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.wl-btn:hover { background: var(--surface-3); color: var(--text); border-color: var(--line-3); }
+
+.wl-btn-accent {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+}
+.wl-btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-text); }
+
+/* ============================================================
+   AXTARIS
+   ============================================================ */
+.wl-search-row { display: flex; gap: 0.5rem; }
+
+.wl-search {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.wl-search > svg { position: absolute; left: 13px; color: var(--text-3); pointer-events: none; }
+
+.wl-search input {
+    width: 100%;
+    padding: 0.7rem 2.5rem 0.7rem 2.6rem;
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.92rem;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.wl-search input::placeholder { color: var(--text-3); }
+
+.wl-search input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.wl-search-clear {
+    position: absolute;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-3);
+    cursor: pointer;
+}
+
+.wl-search-clear:hover { background: var(--surface-3); color: var(--text); }
+
+.wl-filter-toggle { position: relative; }
+.wl-filter-toggle.is-open { background: var(--surface-3); color: var(--text); }
+.wl-filter-toggle.has-active { border-color: var(--accent); color: var(--accent-ink); }
+
+.wl-filter-count {
+    display: grid;
+    place-items: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: 0.66rem;
+    font-weight: 700;
+}
+
+/* ============================================================
+   SUZGECLER
+   ============================================================ */
+.wl-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    animation: wl-slide 220ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes wl-slide {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.wl-filter-group { display: flex; flex-direction: column; gap: 0.45rem; }
+
+.wl-filter-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-3);
+}
+
+.wl-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.wl-chip {
+    padding: 0.38rem 0.75rem;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 550;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.wl-chip:hover { background: var(--surface-3); color: var(--text); }
+
+.wl-chip.is-on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+}
+
+.wl-chip.is-muted { opacity: 0.5; }
+
+.wl-chip-der.is-on { background: var(--color-der); border-color: var(--color-der); color: var(--bg); }
+.wl-chip-die.is-on { background: var(--color-die); border-color: var(--color-die); color: var(--bg); }
+.wl-chip-das.is-on { background: var(--color-das); border-color: var(--color-das); color: var(--bg); }
+
+.wl-clear-filters {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--text-3);
+    font-family: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.wl-clear-filters:hover { color: var(--danger); }
+
+/* ============================================================
+   NETICE ZOLAGI
+   ============================================================ */
+.wl-result-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: var(--text-3);
+}
+
+.wl-result-bar strong { color: var(--text); }
+.wl-result-q { color: var(--text-2); }
+
+.wl-approx {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.28rem 0.6rem;
+    border: 1px solid var(--warning-line);
+    border-radius: 999px;
+    background: var(--warning-soft);
+    color: var(--warning);
+    font-size: 0.76rem;
+}
+
+/* ============================================================
+   CEDVEL (masaustu)
+   ============================================================ */
+.wl-table-wrap {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    overflow-x: auto;
+}
+
+.wl-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+
+.wl-table thead th {
+    position: sticky;
+    top: 0;
+    padding: 0.7rem 0.85rem;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    white-space: nowrap;
+}
+
+.wl-row { border-bottom: 1px solid var(--line); transition: background-color 140ms ease; }
+.wl-row:last-child { border-bottom: none; }
+.wl-row:hover { background: var(--surface-2); }
+.wl-row.is-editing { background: var(--surface-2); }
+
+.wl-table td { padding: 0.7rem 0.85rem; vertical-align: middle; }
+
+.wl-c-art { width: 74px; }
+.wl-c-tag { width: 150px; }
+.wl-c-prog { width: 132px; }
+.wl-c-sen { max-width: 260px; }
+.wl-c-act { width: 108px; }
+
+.wl-art {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.wl-art.der { background: var(--info-soft);    color: var(--info); }
+.wl-art.die { background: var(--danger-soft);  color: var(--danger); }
+.wl-art.das { background: var(--success-soft); color: var(--success); }
+.wl-art-empty { color: var(--line-3); }
+
+.wl-word { display: block; font-weight: 650; color: var(--text); }
+
+.wl-grammar { display: block; margin-top: 2px; font-size: 0.75rem; color: var(--text-3); }
+
+.wl-tr { color: var(--text-2); }
+
+.wl-sen {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--text-3);
+}
+
+.wl-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.wl-tag {
+    padding: 2px 7px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface-2);
+    font-size: 0.7rem;
+    color: var(--text-3);
+    white-space: nowrap;
+}
+
+.wl-prog { display: flex; flex-direction: column; gap: 4px; }
+
+.wl-prog-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    overflow: hidden;
+}
+
+.wl-prog-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width 500ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.wl-prog-meta { font-size: 0.72rem; color: var(--text-3); white-space: nowrap; }
+
+.wl-actions { display: flex; gap: 3px; justify-content: flex-end; }
+
+.wl-ico {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-3);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.wl-ico:hover { background: var(--surface-3); color: var(--text); }
+.wl-ico.ok:hover { background: var(--success-soft); color: var(--success); }
+.wl-ico.danger:hover { background: var(--danger-soft); color: var(--danger); }
+
+/* ============================================================
+   KART SIYAHISI (mobil) - masaustunde gizli
+   ============================================================ */
+.wl-cards { display: none; }
+
+.wl-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.wl-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; }
+.wl-card-word { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
+.wl-card-word .wl-word { font-size: 1.05rem; }
+.wl-card-tr { font-size: 0.92rem; color: var(--text-2); }
+
+.wl-card-sen {
+    padding: 0.45rem 0.6rem;
+    border-left: 2px solid var(--line-2);
+    border-radius: 0 6px 6px 0;
+    background: var(--surface-2);
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--text-3);
+}
+
+.wl-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 0.15rem;
+}
+
+/* ============================================================
+   DUZENLEME
+   ============================================================ */
+.wl-edit { display: flex; flex-direction: column; gap: 0.85rem; padding: 0.3rem 0; }
+
+.wl-edit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+    gap: 0.7rem;
+}
+
+.wl-field { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.wl-field-wide { grid-column: 1 / -1; }
+
+.wl-field > span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-3);
+}
+
+.wl-field input,
+.wl-field select {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--line-2);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.88rem;
+}
+
+.wl-field input:focus,
+.wl-field select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.wl-edit-foot { display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+/* ============================================================
+   SEHIFELEME
+   ============================================================ */
+
+
+
+
+/* ============================================================
+   IXRAC PENCERESI
+   ============================================================ */
+.wl-modal-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 950;
+    background: var(--scrim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: wl-fade 180ms ease;
+}
+
+@keyframes wl-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.wl-modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: 86vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.2rem;
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-4);
+    animation: wl-pop 220ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes wl-pop {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.wl-modal-head { display: flex; align-items: center; justify-content: space-between; }
+.wl-modal-head h3 { margin: 0; font-size: 1.05rem; color: var(--text); }
+
+.wl-seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-2);
+}
+
+.wl-seg button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-3);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.wl-seg button.is-on { background: var(--accent); color: var(--accent-text); }
+
+.wl-modal-foot { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.2rem; }
+
+/* ============================================================
+   BOS VEZIYYET
+   ============================================================ */
+.wl-blank {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-3);
+}
+
+.wl-blank h3 { color: var(--text); margin: 0 0 0.4rem; font-size: 1.1rem; }
+.wl-blank p { margin: 0 0 1.1rem; font-size: 0.9rem; }
+
+/* ============================================================
+   MOBIL
+   ============================================================ */
+@media (max-width: 900px) {
+    .wl-table-wrap { display: none; }
+    .wl-cards { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .wl-head { gap: 0.75rem; }
+    .wl-title { font-size: 1.2rem; }
+    .wl-head-actions { width: 100%; }
+    .wl-head-actions .wl-btn { flex: 1; justify-content: center; }
+
+    .wl-search input { font-size: 16px; }  /* iOS-da avtomatik zoom olmasin */
+    .wl-filter-toggle span { display: none; }
+    .wl-filter-toggle { padding: 0.5rem 0.7rem; }
+
+    .wl-filters { padding: 0.85rem; }
+    .wl-edit-grid { grid-template-columns: 1fr 1fr; }
+    .wl-field-wide { grid-column: 1 / -1; }
+
+    .wl-modal { max-width: none; align-self: flex-end; border-radius: 16px 16px 0 0; max-height: 88vh; }
+    .wl-modal-scrim { align-items: flex-end; padding: 0; }
+
+    .wl-ico { width: 34px; height: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wl-filters, .wl-modal, .wl-prog-fill { animation: none; transition: none; }
+}
+
+/* ============================================================
+   ORNEK CUMLE PENCERESI
+   Cumleye toxunanda acilir, basliqdan tutub suruklenir,
+   baglanana qeder acıq qalir.
+   ============================================================ */
+.wl-sen-btn {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: color 150ms ease;
+}
+
+.wl-sen-btn:hover { color: var(--accent-ink); }
+
+/* Kart gorunusunde cumle qutu seklindedir */
+.wl-card-sen.wl-sen-btn {
+    display: block;
+    padding: 0.45rem 0.6rem;
+    -webkit-line-clamp: 3;
+}
+
+.wl-pop {
+    position: fixed;
+    z-index: 960;
+    width: 340px;
+    max-width: calc(100vw - 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0 0.9rem 0.9rem;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-4);
+    animation: wl-pop-in 180ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes wl-pop-in {
+    from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.wl-pop-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 -0.9rem;
+    padding: 0.6rem 0.7rem 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--line);
+    cursor: grab;
+    touch-action: none;          /* toxunma ile suruklemek ucun */
+    user-select: none;
+}
+
+.wl-pop-head:active { cursor: grabbing; }
+
+.wl-pop-grip { color: var(--text-3); flex-shrink: 0; }
+
+.wl-pop-word {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wl-pop-tr {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-3);
+}
+
+.wl-pop-sen {
+    margin: 0;
+    padding: 0.7rem 0.8rem;
+    border-left: 2px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    background: var(--surface-2);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--text);
+    user-select: text;           /* secilib kopyalana bilsin */
+}
+
+.wl-pop-foot { display: flex; justify-content: flex-end; }
+
+@media (max-width: 900px) {
+    .wl-pop { width: calc(100vw - 24px); }
+    .wl-pop-sen { font-size: 0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wl-pop { animation: none; }
+}
+
+/* ============================================================
+   SEHIFELEME
+   Solda hansi araligin gorunduyu, ortada nomreler, sagda sehife
+   olcusu. Nomreler cox olanda ilk/son qalir, arasi "..." olur.
+   ============================================================ */
+.wl-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.wl-pager-range {
+    font-size: 0.78rem;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.wl-pager-ctrl { display: flex; align-items: center; gap: 0.25rem; }
+
+.wl-pager-arrow,
+.wl-pager-num {
+    display: grid;
+    place-items: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 0.35rem;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-3);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease,
+                border-color 180ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.wl-pager-arrow:hover:not(:disabled),
+.wl-pager-num:hover:not(.is-on) {
+    background: var(--surface-2);
+    color: var(--text);
+    transform: translateY(-2px);
+}
+
+.wl-pager-arrow:active:not(:disabled),
+.wl-pager-num:active { transform: scale(0.92); }
+
+.wl-pager-arrow:disabled { opacity: 0.3; cursor: default; }
+
+/* Cari sehife */
+.wl-pager-num.is-on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+    animation: wl-page-pop 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes wl-page-pop {
+    0%   { transform: scale(0.82); }
+    55%  { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+.wl-pager-nums { display: flex; align-items: center; gap: 0.25rem; }
+
+.wl-pager-gap {
+    padding: 0 2px;
+    color: var(--text-3);
+    font-size: 0.82rem;
+    user-select: none;
+}
+
+/* Sehifede nece setir */
+.wl-pager-size {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--text-3);
+    white-space: nowrap;
+}
+
+.wl-pager-size select {
+    padding: 0.3rem 0.45rem;
+    border: 1px solid var(--line-2);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wl-pager-size select:focus { outline: none; border-color: var(--accent); }
+
+@media (max-width: 700px) {
+    .wl-pager { justify-content: center; gap: 0.5rem; padding: 0.6rem; }
+    .wl-pager-range { order: 1; flex-basis: 100%; text-align: center; }
+    .wl-pager-ctrl { order: 2; }
+    .wl-pager-size { order: 3; flex-basis: 100%; justify-content: center; }
+    /* Dar ekranda cox nomre sigmir - yalniz cari ve qonsulari qalsin */
+    .wl-pager-num { min-width: 30px; height: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wl-pager-num.is-on { animation: none; }
+    .wl-pager-arrow, .wl-pager-num { transition: none; }
+}
