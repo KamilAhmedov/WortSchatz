@@ -1,0 +1,15 @@
+node_modules
+dist
+.vite
+.vercel
+.env
+.env.*
+!.env.example
+*.local
+*.log
+*.csv
+*.xlsx
+.DS_Store
+.idea
+.vscode
+.wortschatz-export
